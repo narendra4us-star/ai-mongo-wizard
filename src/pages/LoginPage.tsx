@@ -1,5 +1,6 @@
-import { useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { Link, useSearchParams, useNavigate } from "react-router-dom";
+import { useAuth } from "@/contexts/AuthContext";
 import { motion } from "framer-motion";
 import { Database, Eye, EyeOff, Mail, Lock, User, ArrowRight, Github } from "lucide-react";
 
@@ -11,10 +12,17 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
 
+  const { login, isAuthenticated } = useAuth();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (isAuthenticated) navigate("/connect-database", { replace: true });
+  }, [isAuthenticated, navigate]);
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Navigate to dashboard on submit (mock)
-    window.location.href = "/dashboard";
+    login(email, password);
+    navigate("/connect-database");
   };
 
   return (
