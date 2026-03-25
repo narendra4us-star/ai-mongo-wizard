@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Database, Link2, Plus, Trash2, Clock, ArrowRight, LogOut, Shield } from "lucide-react";
+import { Database, Link2, Plus, Trash2, Clock, ArrowRight, LogOut, Shield, ArrowLeft } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 
 export default function ConnectDatabase() {
