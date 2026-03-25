@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Database, Link2, Plus, Trash2, Clock, ArrowRight, LogOut, Shield } from "lucide-react";
+import { Database, Link2, Plus, Trash2, Clock, ArrowRight, LogOut, Shield, ArrowLeft } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 
 export default function ConnectDatabase() {
@@ -54,11 +54,20 @@ export default function ConnectDatabase() {
     <div className="min-h-screen bg-background flex flex-col">
       {/* Header */}
       <header className="border-b border-border px-6 py-4 flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg gradient-ai flex items-center justify-center">
-            <Database className="w-4 h-4 text-background" />
+        <div className="flex items-center gap-4">
+          <button
+            onClick={() => navigate("/dashboard")}
+            className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Back
+          </button>
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 rounded-lg gradient-ai flex items-center justify-center">
+              <Database className="w-4 h-4 text-background" />
+            </div>
+            <span className="text-base font-bold text-foreground">MongoAI</span>
           </div>
-          <span className="text-base font-bold text-foreground">MongoAI</span>
         </div>
         <button
           onClick={() => { logout(); navigate("/login"); }}
