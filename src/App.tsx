@@ -41,7 +41,7 @@ const App = () => (
             />
             <Route
               path="/dashboard"
-              element={<RequireDb><Dashboard /></RequireDb>}
+              element={<RequireAuth><Dashboard /></RequireAuth>}
             />
             <Route path="*" element={<NotFound />} />
           </Routes>
