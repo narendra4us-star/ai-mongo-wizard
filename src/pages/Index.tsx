@@ -1,16 +1,45 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { useState } from "react";
+import { DatabaseSidebar } from "@/components/DatabaseSidebar";
+import { DocumentTable } from "@/components/DocumentTable";
+import { QueryEditor } from "@/components/QueryEditor";
+import { AIChatPanel } from "@/components/AIChatPanel";
+import { QueryHistory } from "@/components/QueryHistory";
+import { AnimatePresence } from "framer-motion";
 
-// IMPORTANT: Fully REPLACE this with your own code
-const PlaceholderIndex = () => {
-  // PLACEHOLDER: Replace this entire return statement with the user's app.
-  // The inline background color is intentionally not part of the design system.
+const Index = () => {
+  const [selectedDb, setSelectedDb] = useState("ecommerce_prod");
+  const [selectedCollection, setSelectedCollection] = useState("users");
+  const [showHistory, setShowHistory] = useState(false);
+
+  const handleSelectCollection = (db: string, collection: string) => {
+    setSelectedDb(db);
+    setSelectedCollection(collection);
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center" style={{ backgroundColor: '#fcfbf8' }}>
-      <img data-lovable-blank-page-placeholder="REMOVE_THIS" src="/placeholder.svg" alt="Your app will live here!" />
+    <div className="h-screen flex overflow-hidden bg-background">
+      {/* Left sidebar */}
+      <div className="relative flex-shrink-0">
+        <DatabaseSidebar
+          selectedCollection={selectedCollection}
+          onSelectCollection={handleSelectCollection}
+          onShowHistory={() => setShowHistory(true)}
+        />
+        <AnimatePresence>
+          {showHistory && <QueryHistory onClose={() => setShowHistory(false)} />}
+        </AnimatePresence>
+      </div>
+
+      {/* Center panel */}
+      <div className="flex-1 flex flex-col min-w-0">
+        <QueryEditor collection={selectedCollection} />
+        <DocumentTable collection={selectedCollection} />
+      </div>
+
+      {/* Right AI chat panel */}
+      <AIChatPanel />
     </div>
   );
 };
-
-const Index = PlaceholderIndex;
 
 export default Index;
